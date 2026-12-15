@@ -3,6 +3,10 @@
 
   A Slippi Melee CSS warm-up mod built with the [Modoo](../SlippiCMods) framework.
 
+  <p align="center">
+    <img src="mod/screenshot.png" alt="Screenshot" width="900" />
+  </p>
+
   While locked in and searching for a match on the online character select screen(Unranked, Ranked, Direct, or Teams), warm-up **opens automatically**, dropping the player onto a Battlefield-shaped practice area overlaid on the CSS. Pressing **START** toggles warm-up off/on during the search, and connecting to an opponent exits warm-up automatically.
 
   The mod simulates Battlefield's collision and platform shape without changing scenes. There are no textures, backgrounds, music, or hazards: the stage is flat-shaded and the player's locked-in character is loaded in the middle.
