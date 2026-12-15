@@ -46,6 +46,7 @@
 #define WARMUP_EFLIB_PARAM_TABLE_ADDR 0x80458F60u
 
 #define WARMUP_SI_GRKIND 0x88u
+#define WARMUP_STAGE_INFO_SIZE 0x748u
 #define WARMUP_MPCOLL_FRAME_ADDR 0x804D64ACu
 #define WARMUP_FIGHTER_ALLOC_ADDR 0x80458FD0u
 #define WARMUP_GOBJ_ALLOC_ADDR 0x804CE38Cu
@@ -748,13 +749,9 @@ static void warmup_destroy_fighter(WarmUpState *state) {
     warmup_destroy_effects();
 }
 
-static void warmup_reset_character_caches(WarmUpState *state) {
-    ft_800852B0();
-    ft_8008549C();
+static void warmup_clear_ptcl_banks(void) {
     for (int i = 1; i < 51; i++) {
         if (i != 0x1F) {
-            *(volatile uint32_t *)(uintptr_t)(0x803C025Cu +
-                                              (uint32_t)i * 0x0Cu + 0x08u) = 0;
             for (uint32_t arr = 0; arr < WARMUP_PTCL_BANK_ARRAYS; arr++) {
                 *(volatile uint32_t *)(uintptr_t)(WARMUP_PTCL_BANK_BASE_ADDR +
                                                   arr * WARMUP_PTCL_BANK_STRIDE +
@@ -762,6 +759,18 @@ static void warmup_reset_character_caches(WarmUpState *state) {
             }
         }
     }
+}
+
+static void warmup_reset_character_caches(WarmUpState *state) {
+    ft_800852B0();
+    ft_8008549C();
+    for (int i = 1; i < 51; i++) {
+        if (i != 0x1F) {
+            *(volatile uint32_t *)(uintptr_t)(0x803C025Cu +
+                                              (uint32_t)i * 0x0Cu + 0x08u) = 0;
+        }
+    }
+    warmup_clear_ptcl_banks();
     warmup_reset_char_heap(state);
 }
 
@@ -875,6 +884,7 @@ static inline void warmup_set_line(WarmUpMapLine *l, uint16_t v0, uint16_t v1,
 }
 
 static bool warmup_load_stage(WarmUpState *state) {
+    gecko_memset(stage_info, 0, WARMUP_STAGE_INFO_SIZE);
     Ground_801BFFB0();
 
     /* Exact Battlefield (GrNBa.dat * 0.8) collision placed at x=5000, far away
@@ -1120,6 +1130,7 @@ static bool warmup_init_systems(WarmUpState *state) {
     lbRefract_800222A4();
     lb_8000FCDC();
     efLib_Init();
+    warmup_clear_ptcl_banks();
     efAsync_LoadSync(0);
     efAsync_LoadSync(0x1F);
     Player_80036DD8();

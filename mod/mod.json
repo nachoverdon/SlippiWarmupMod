@@ -3,7 +3,7 @@
   "name": "CSS Warm-Up Stage",
   "author": "bazoo",
   "description": "While locked in and searching on the online CSS, press START to play your selected character on a flat-shaded Battlefield collision overlay without leaving the CSS. Press START again or connect to an opponent to exit.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "css",
     "online",

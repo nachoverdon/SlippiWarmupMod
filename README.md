@@ -52,6 +52,7 @@
     warmup_bug14_bug15_mem_and_zelda.json  Zelda/Sheik re-entry, Samus missiles, and multi-character effect/heap soak test
     warmup_char_bugs_ftparts.json  Marth/Yoshi/Bowser/Kirby/Link/Young Link ftParts visibility & Yoshi guard/shield-break test
     warmup_issues_16_17_21_26.json  Ganondorf/Fox lighting, missed L-cancel red flash, CSS helper text, spawn landing input delay, and SFX test
+    warmup_bug34_post_match_reenter.json  Pre-match warm-up -> real match (`stage_info + 0x6C4`) -> LRAS -> post-match warm-up reload test
     gecko_flash_red_lcancel.txt  Slippi's optional Flash Red on Failed L-Cancel Gecko code (for #17 verification)
     warmup_*.json     Earlier Unranked/CSS test scenarios
   davoo_runs/         Davoo reports, frame captures, and staged test logs
@@ -127,7 +128,12 @@
     ledges, center floor, three `0x0100` pass-through platforms, `6.0`-unit sloped
     upper ledge walls, underside ceilings, and lower island walls) is stored in
     the published mod state and registered via `mpLibLoad`, with wide stage blast
-    zones so warm-up handles respawn cleanly. While warm-up is active,
+    zones so warm-up handles respawn cleanly. Before `Ground_801BFFB0()`,
+    `warmup_load_stage()` zeros the full `stage_info` struct (`0x748` bytes)
+    so trailing post-match pointers (`+0x6A8..+0x6CC`, including `stage_info.x6C4`)
+    cannot linger after returning from a real match, and `warmup_init_systems()`
+    clears stale particle bank tables (`warmup_clear_ptcl_banks()`) before
+    loading common effects. While warm-up is active,
     `warmup_pad_tick` increments `mpColl_804D64AC` (`0x804D64AC`) once per frame so
     `mpCheckFloorRemap` runs cleanly and slow ledge walk-offs never loop on
     `mpLib_8004ED5C`'s `+1.0`-unit floor extension.
@@ -279,6 +285,7 @@
   - [x] **BUGS #15 (HIGH PRIORITY):** Fixed the character-switch `main_heap` leak and lingering effect teardown: un-preloaded `loadArchive()` fallbacks (`lbHeap_80015BD0(0, size)`) now allocate inside a separate resettable `char_heap` (`WARMUP_CHAR_HEAP_SIZE = 0x1A0000`) that is destroyed and recreated via `OSDestroyHeap`/`OSCreateHeap` in `warmup_reset_character_caches()` alongside clearing `efAsync_DatEntries` and particle bank tables (`hsd_804D0948`..`ptclref_804D0E5C`, preserving banks `0`/`0x1F`), while `warmup_deactivate()` destroys all item effects (`efLib_DestroyAll` before `Item_8026A8EC`), standalone `EF_Effect` GObjs (`p_link` `11..12`), `efLib_ParamTable` slots, active `HSD_Particle`s (`hsd_804D0908`), and active `HSD_Generator`s (`hsd_804D78FC`). Verified across 7 consecutive character switches with heavy effects/items (Zelda/Sheik x3, Samus missiles/bombs, Link items, Peach turnip/parasol, Fox lasers/shine/FireFox) in `tests/warmup_bug14_bug15_mem_and_zelda.json` (`davoo_runs/bug14_bug15_v1`, `0` log errors).
   - [x] BUG #16 Only the first selected character has proper lighting, but subsequentially selected characters should have it too. Most notably on Ganondorf's Neutral B. CSS `NameEntry` (`mn_8022F138(1, 8)`) destroyed `ftCo_8009F4A4()`'s `p_link = 3` light `GObj`; `warmup_ensure_fighter_lights_heap()` now recreates it inside `main_heap` after sub-overlays. Verified matching Ganondorf idle brightness (`19289` vs `19234` bright px) and Neutral-B purple lighting across Character 1 -> Fox -> Character 3 (`davoo_runs/issues_16_17_21_26_v1`, `0` log errors).
   - [x] BUG #17 Only the first selected character has the red flash on missed l-cancel (if gecko code is activated), but subsequentially selected characters should have it too. Seems related to lighting bug. Slippi's `$Optional: Flash Red on Failed L-Cancel` indexes `ColorOverlay` from `Fighter_GObj*` assuming `fp == gobj + 0x60`; `warmup_reserve_fighter_pairs()` now holds two consecutive `(HSD_GObj, Fighter)` pairs off the free lists and restores/reclaims them around each fighter spawn/destroy. Verified `fp - gobj == 0x60` (`0x81563840 - 0x815637e0`) across Character 1, 2, and 3 plus missed L-cancel `ColorOverlay` `0x91` red flash on Character 2 (`davoo_runs/issues_16_17_21_26_v1`, `0` log errors).
+  - [x] **#34 BUG (HIGH PRIORITY):** Game froze/crashed when re-entering warm-up after returning from a real match (`Invalid read ..., PC = 0x801c213c` / `0x801c2140` / `0x801c2144`). Real matches populate `stage_info + 0x6A8..+0x6CC` (including `stage_info + 0x6C4`, stage light descriptor) and free the stage heap on match exit without clearing those tail fields, whereas `Ground_801BFFB0()` only zeros `stage_info` up to `0x6A4`; `warmup_init_systems()` -> `ftCo_8009F4A4()` -> `Ground_801C49B4()` then dereferenced freed `stage_info + 0x6C4` inside `Ground_801C20E0()`. Fixed by zeroing all `0x748` bytes of `stage_info` (`gecko_memset(stage_info, 0, WARMUP_STAGE_INFO_SIZE)`) before `Ground_801BFFB0()` and clearing stale particle bank pointers via `warmup_clear_ptcl_banks()` inside `warmup_init_systems()`. Reproduced the crash in `davoo_runs/bug34_repro_v2` and verified cleanly fixed in `tests/warmup_bug34_post_match_reenter.json` (`davoo_runs/bug34_fix_v1`, `0` crashes, `0` log errors).
 
   #### Character bugs (#3–#13)
 
@@ -329,7 +336,7 @@
 
 
   - Clean Modoo validation and build (`ok: true`, `errors: []`) outputting `~/Projects/SlippiCMods/build/warmup-css/code.txt`.
-  - Verified with Davoo (`Fastmem=False`, `Logger.ini` `Verbosity=4` + `MASTER=True`) across `warmup_issues_16_17_21_26.json` (`issues_16_17_21_26_v2`), `warmup_char_bugs_ftparts.json` (`char_bugs_ftparts_v1`), `warmup_bug14_bug15_mem_and_zelda.json` (`bug14_bug15_v2`), `warmup_auto_open_and_ledge.json` (`auto_open_and_ledge_v11`), `warmup_ledge_and_plat.json` (`ledge_and_plat_v7`, `stage_pos_v3`, and `stage_transp_v1`), `warmup_effects_and_items.json` (`effects_and_items_v5` and `effects_transp_v1`), `warmup_bug2_tether_teleport.json` (`bug2_tether_teleport_v2`), `warmup_char_switch_and_dynamics.json` (`char_switch_and_dynamics_v5` and `char_switch_and_dynamics_v6`), the all-26-character suite (`roster_row1_v1`, `roster_row2_v1`, `roster_row3_v2`), and the normal Slippi netplay load test (`tests/warmup_normal_slippi_load.json`, `normal_slippi_load_v7`) with `0` crashes and `0` invalid reads/writes or assertions.
+  - Verified with Davoo (`Fastmem=False`, `Logger.ini` `Verbosity=4` + `MASTER=True`) across `warmup_bug34_post_match_reenter.json` (`bug34_fix_v1`), `warmup_issues_16_17_21_26.json` (`issues_16_17_21_26_v3`), `warmup_char_bugs_ftparts.json` (`char_bugs_ftparts_v1`), `warmup_bug14_bug15_mem_and_zelda.json` (`bug14_bug15_v2`), `warmup_auto_open_and_ledge.json` (`auto_open_and_ledge_v12`), `warmup_ledge_and_plat.json` (`ledge_and_plat_v7`, `stage_pos_v3`, and `stage_transp_v1`), `warmup_effects_and_items.json` (`effects_and_items_v5` and `effects_transp_v1`), `warmup_bug2_tether_teleport.json` (`bug2_tether_teleport_v2`), `warmup_char_switch_and_dynamics.json` (`char_switch_and_dynamics_v5` and `char_switch_and_dynamics_v6`), the all-26-character suite (`roster_row1_v1`, `roster_row2_v1`, `roster_row3_v2`), and the normal Slippi netplay load test (`tests/warmup_normal_slippi_load.json`, `normal_slippi_load_v7`) with `0` crashes and `0` invalid reads/writes or assertions.
 
   ## Notes
 
