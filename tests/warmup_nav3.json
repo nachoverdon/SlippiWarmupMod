@@ -1,0 +1,46 @@
+{
+  "name": "warmup-nav-test3",
+  "description": "Try X/Z/A to select the character under the CSS hand.",
+  "expectation": "A character is selected and the prompt changes.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"input": {"port": 0, "stick": [0.0, 1.0], "hold_frames": 30}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "stick": [1.0, 0.0], "hold_frames": 30}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "buttons": ["X"], "hold_frames": 4}},
+      {"wait_frames": 60},
+      {"screenshot": "after_x"},
+      {"input": {"port": 0, "buttons": ["Z"], "hold_frames": 4}},
+      {"wait_frames": 60},
+      {"screenshot": "after_z"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 60},
+      {"screenshot": "after_a"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_start"}
+    ]
+  }
+}

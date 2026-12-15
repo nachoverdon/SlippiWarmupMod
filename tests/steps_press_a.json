@@ -1,0 +1,5 @@
+[
+  {"wait_frames": 600},
+  {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+  {"wait_frames": 240}
+]

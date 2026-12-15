@@ -1,0 +1,27 @@
+{
+  "name": "warmup-probe-css",
+  "description": "Navigate from the Slippi Online menu into Unranked CSS, pick, and search.",
+  "expectation": "Reaches the Unranked character select, locks in, and searches.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"screenshot": "probe_menu"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 2}},
+      {"wait_frames": 300},
+      {"screenshot": "probe_css"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 2}},
+      {"wait_frames": 90},
+      {"screenshot": "probe_picked"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 2}},
+      {"wait_frames": 180},
+      {"screenshot": "probe_searching"}
+    ]
+  }
+}

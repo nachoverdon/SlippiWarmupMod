@@ -1,0 +1,1027 @@
+{
+  "name": "warmup-auto-open-and-ledge",
+  "description": "Verify automatic warm-up open on Searching, START close/reopen toggle, Bug #1 ledge walk-off/run-off without fall-snap loop on both edges, platform drop, right-ledge grab, and re-search auto-open.",
+  "expectation": "Warm-up opens automatically during Searching without pressing START, START closes and reopens cleanly, walking or running off left/right ledges enters Fall cleanly with no Wait/Teeter oscillation, platform pass-through drop and ledge grab succeed, and re-searching auto-opens again with 0 log errors.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "watches": [
+    "ms:0x80453130->0x2C->0x10:u32",
+    "x:0x80453130->0x2C->0xB0:f32",
+    "y:0x80453130->0x2C->0xB4:f32",
+    "dir:0x80453130->0x2C->0x2C:f32",
+    "env:0x80453130->0x2C->0x824:u32",
+    "flr:0x80453130->0x2C->0x83C:s32"
+  ],
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 10,
+  "mods": {
+    "gecko": [
+      "~/Projects/SlippiCMods/build/warmup-css/code.txt"
+    ]
+  },
+  "driver": {
+    "type": "script",
+    "steps": [
+      {
+        "wait_frames": 600
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 11
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 9
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 90
+      },
+      {
+        "screenshot": "01_auto_opened"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "02_closed_stays_closed"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "03_reopened_manual"
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.25,
+            0.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.55,
+            0.0
+          ],
+          "hold_frames": 54
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "screenshot": "04_walk_off_right_fall"
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "wait_frames": 95
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.25,
+            0.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.55,
+            0.0
+          ],
+          "hold_frames": 54
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.45,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "screenshot": "05_left_edge_teeter"
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 1
+        }
+      },
+      {
+        "wait_frames": 100
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 8
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Y"
+          ],
+          "stick": [
+            0.6,
+            0.0
+          ],
+          "hold_frames": 8
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.5,
+            0.0
+          ],
+          "hold_frames": 12
+        }
+      },
+      {
+        "wait_frames": 16
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 24
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -0.4,
+            0.0
+          ],
+          "hold_frames": 8
+        }
+      },
+      {
+        "wait_frames": 4
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Y"
+          ],
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 3
+        }
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 15
+        }
+      },
+      {
+        "wait_frames": 6
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 22
+        }
+      },
+      {
+        "wait_frames": 6
+      },
+      {
+        "screenshot": "06_ledge_grab"
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 40
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 40
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 90
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 20
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 20
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 90
+      },
+      {
+        "screenshot": "07_re_search_auto_opened"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 20
+      }
+    ]
+  }
+}

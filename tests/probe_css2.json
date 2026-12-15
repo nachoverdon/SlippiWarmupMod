@@ -1,0 +1,32 @@
+{
+  "name": "warmup-probe-css2",
+  "description": "Probe Slippi Online menu confirm buttons.",
+  "expectation": "Reaches the Unranked character select.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_start"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_a"},
+      {"input": {"port": 0, "buttons": ["B"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_b"},
+      {"input": {"port": 0, "buttons": ["X"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_x"},
+      {"input": {"port": 0, "buttons": ["Y"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_y"}
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "warmup-probe-offline-input",
+  "description": "Check DAV IPC input on an offline clean profile.",
+  "expectation": "Title screen advances after START/A.",
+  "target": "dav-ishiiruka",
+  "base_profile": "clean",
+  "with_slippi_user": false,
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 10,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 300},
+      {"screenshot": "before"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_start"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_a"}
+    ]
+  }
+}

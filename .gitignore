@@ -1,0 +1,6 @@
+# Davoo
+davoo_runs/
+
+# user.json
+identities/
+tests/user.json

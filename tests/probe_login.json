@@ -1,0 +1,35 @@
+{
+  "name": "warmup-probe-login",
+  "description": "Boot with the provided user.json, enter Unranked CSS, select, and search.",
+  "expectation": "Reaches the Unranked character select and starts a search.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"screenshot": "menu"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 6}},
+      {"wait_frames": 180},
+      {"screenshot": "after_a"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 6}},
+      {"wait_frames": 180},
+      {"screenshot": "after_start"}
+    ]
+  }
+}

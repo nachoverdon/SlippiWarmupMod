@@ -1,0 +1,9 @@
+[
+  {"wait_frames": 300},
+  {"set_input": {"port": 0, "buttons": ["A"]}},
+  {"wait_frames": 30},
+  {"read_mem": "master:0x804C1FAC:u32"},
+  {"read_mem": "copy:0x804C20BC:u32"},
+  {"read_mem": "game:0x804C21CC:u32"},
+  {"screenshot": "a_held"}
+]

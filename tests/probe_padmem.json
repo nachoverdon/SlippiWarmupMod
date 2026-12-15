@@ -1,0 +1,39 @@
+{
+  "name": "warmup-probe-padmem",
+  "description": "Read live Melee pad buffers while A is latched through DAV IPC.",
+  "expectation": "Game pad buffers show A held.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 10,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"read_mem": "scene:0x80479D30:u32"},
+      {"read_mem": "master_p0:0x804C1FAC:u32"},
+      {"read_mem": "copy_p0:0x804C20BC:u32"},
+      {"read_mem": "game_p0:0x804C21CC:u32"},
+      {"set_input": {"port": 0, "buttons": ["A"]}},
+      {"wait_frames": 30},
+      {"read_mem": "master_p0_a:0x804C1FAC:u32"},
+      {"read_mem": "copy_p0_a:0x804C20BC:u32"},
+      {"read_mem": "game_p0_a:0x804C21CC:u32"},
+      {"screenshot": "a_held"},
+      {"clear_input": {"port": 0}}
+    ]
+  }
+}

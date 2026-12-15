@@ -1,0 +1,25 @@
+{
+  "name": "warmup-probe-boot",
+  "description": "Boot Slippi with the real user file and capture menu screens for navigation.",
+  "expectation": "Slippi boots to the main menu without crashing.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"screenshot": "probe_600"},
+      {"wait_frames": 600},
+      {"screenshot": "probe_1200"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 2}},
+      {"wait_frames": 120},
+      {"screenshot": "probe_start"},
+      {"wait_frames": 600},
+      {"screenshot": "probe_after"}
+    ]
+  }
+}

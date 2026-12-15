@@ -1,0 +1,1605 @@
+{
+  "name": "warmup-roster-row2",
+  "description": "All 9 row-2 characters on Direct CSS warm-up.",
+  "expectation": "Every character loads, renders, and switches cleanly without crashes or invalid reads.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 420,
+  "max_captured": 12,
+  "mods": {
+    "gecko": [
+      "~/Projects/SlippiCMods/build/warmup-css/code.txt"
+    ]
+  },
+  "driver": {
+    "type": "script",
+    "steps": [
+      {
+        "wait_frames": 600
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 11
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "01_falco"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 9
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "02_fox"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 15
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "03_ness"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 20
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "04_ice_climbers"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 26
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "05_kirby"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 32
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "06_samus"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 37
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "07_zelda"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 43
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "08_link"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "Z"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            -1.0,
+            0.0
+          ],
+          "hold_frames": 55
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            1.0
+          ],
+          "hold_frames": 45
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 6
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "B"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 15
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            0.0,
+            -1.0
+          ],
+          "hold_frames": 5
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "stick": [
+            1.0,
+            0.0
+          ],
+          "hold_frames": 49
+        }
+      },
+      {
+        "wait_frames": 10
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 60
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 120
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "A"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 200
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 35
+      },
+      {
+        "screenshot": "09_young_link"
+      },
+      {
+        "input": {
+          "port": 0,
+          "buttons": [
+            "START"
+          ],
+          "hold_frames": 4
+        }
+      },
+      {
+        "wait_frames": 30
+      }
+    ]
+  }
+}

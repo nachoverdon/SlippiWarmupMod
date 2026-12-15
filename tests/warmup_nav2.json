@@ -1,0 +1,51 @@
+{
+  "name": "warmup-nav-test2",
+  "description": "Navigate to Unranked CSS, pick Yoshi, and lock in.",
+  "expectation": "The character is chosen and the search starts.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "watches": [
+    {"name": "char_chosen", "addr": "0x804D6CF7", "type": "u8"},
+    {"name": "pending_scene", "addr": "0x804D6CF6", "type": "u8"},
+    {"name": "local_port", "addr": "0x804D6CF0", "type": "u8"}
+  ],
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"input": {"port": 0, "stick": [0.0, 1.0], "hold_frames": 30}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "stick": [1.0, 0.0], "hold_frames": 30}},
+      {"wait_frames": 30},
+      {"screenshot": "on_yoshi"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 30},
+      {"screenshot": "after_a1"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 30},
+      {"screenshot": "after_a2"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 60},
+      {"screenshot": "after_start"},
+      {"wait_frames": 180},
+      {"screenshot": "after_wait"}
+    ]
+  }
+}

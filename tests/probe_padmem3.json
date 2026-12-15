@@ -1,0 +1,40 @@
+{
+  "name": "warmup-probe-padmem3",
+  "description": "Read pad buffers on the logged-in online menu while A is latched.",
+  "expectation": "Pad buffers show A held.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 5,
+  "watches": [
+    {"name": "scene", "addr": "0x80479D30", "type": "u32"},
+    {"name": "master_p0", "addr": "0x804C1FAC", "type": "u32"},
+    {"name": "copy_p0", "addr": "0x804C20BC", "type": "u32"},
+    {"name": "game_p0", "addr": "0x804C21CC", "type": "u32"}
+  ],
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"set_input": {"port": 0, "buttons": ["A"]}},
+      {"wait_frames": 30},
+      {"screenshot": "a_held"},
+      {"clear_input": {"port": 0}},
+      {"wait_frames": 30},
+      {"screenshot": "a_released"}
+    ]
+  }
+}

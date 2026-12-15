@@ -1,0 +1,18 @@
+{
+  "name": "warmup-normal-slippi-load",
+  "description": "Simple boot smoke test on the normal Slippi netplay build (Ishiiruka) verifying Slippi EXI loads the mod and reaches the Online Play menu cleanly.",
+  "expectation": "Normal Slippi netplay build boots with ArenaHi > 0x81800000, injects CSS Warm-Up Stage via Slippi EXI, reaches the Online Play menu, and renders non-blank frames without crashes or invalid reads.",
+  "target": "netplay",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "video_backend": "Vulkan",
+  "duration_sec": 12,
+  "timeout_sec": 45,
+  "max_captured": 6,
+  "mods": {
+    "gecko": ["~/Projects/SlippiCMods/build/warmup-css/code.txt"]
+  },
+  "driver": {
+    "type": "boot"
+  }
+}

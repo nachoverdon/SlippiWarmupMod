@@ -1,0 +1,26 @@
+{
+  "id": "force-css-test",
+  "name": "Force CSS Test",
+  "author": "bazoo",
+  "description": "Test-only: switch the menu to VS mode after the first menu frame so offline CSS can be inspected.",
+  "version": "0.1.0",
+  "tags": ["test"],
+  "state_ptr_address": "0x80004A20",
+  "save_fprs": false,
+  "hooks": [
+    {
+      "name": "force_css",
+      "address": "0x80375538",
+      "original_instruction": "mflr r0",
+      "entry": "force_css_tick",
+      "injection_mode": "before",
+      "save_fprs": false
+    }
+  ],
+  "patches": [],
+  "functions": {
+    "gm_ChangeGameModeAfterCurrentScene": "void (*)(int mode)",
+    "gm_801A4B60": "void (*)(void)"
+  },
+  "globals": {}
+}

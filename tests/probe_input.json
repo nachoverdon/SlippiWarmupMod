@@ -1,0 +1,27 @@
+{
+  "name": "warmup-probe-input",
+  "description": "Probe whether DAV IPC inputs move the Slippi Online menu selection.",
+  "expectation": "Menu selection moves down.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 10,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"screenshot": "before"},
+      {"input": {"port": 0, "buttons": ["D_DOWN"], "hold_frames": 30}},
+      {"wait_frames": 60},
+      {"screenshot": "after_down"},
+      {"input": {"port": 0, "stick": [0.0, -1.0], "hold_frames": 30}},
+      {"wait_frames": 60},
+      {"screenshot": "after_stick_down"},
+      {"set_input": {"port": 0, "buttons": ["A"]}},
+      {"wait_frames": 30},
+      {"screenshot": "after_a_latched"}
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "warmup-dtm-scene-probe",
+  "description": "Replay the multi-port CSS navigation DTM quickly with the Null backend and watch scene transitions.",
+  "expectation": "The DTM reaches the character select scene.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": false,
+  "duration_sec": 90.0,
+  "timeout_sec": 120.0,
+  "no_dump": true,
+  "video_backend": "Null",
+  "max_captured": 1,
+  "driver": {
+    "type": "dtm_movie",
+    "dtm": "~/Projects/DolphinAgentVision/scenarios/e2e/fixtures/vs_css_multiport.dtm"
+  },
+  "mods": {
+    "gecko": ["~/Projects/SlippiCMods/build/warmup-css/code.txt"]
+  },
+  "watches": [
+    {"name": "scene", "addr": "0x80479D30", "type": "u32"},
+    {"name": "frame", "addr": "0x80479D60", "type": "u32"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "warmup-probe-localmm2",
+  "description": "Boot Slippi against the local matchmaker with standard GC controller devices and probe online menu inputs.",
+  "expectation": "Reaches the Unranked character select.",
+  "target": "dav-ishiiruka",
+  "base_profile": "slippi-netplay",
+  "with_slippi_user": true,
+  "net_backend": {"profile": "local-matchmaker"},
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 20,
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"screenshot": "menu_local"},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_a"},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"screenshot": "after_start"},
+      {"input": {"port": 0, "buttons": ["D_DOWN"], "hold_frames": 10}},
+      {"wait_frames": 60},
+      {"screenshot": "after_down"}
+    ]
+  }
+}
