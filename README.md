@@ -227,7 +227,7 @@
   ### Bugs
 
 
-  - [ ] #30 BUG (?): Perspective looks different with different configurations: Widescreen gecko, dolphins fullscreen 73:60, 4:3, etc...
+  - [ ] **#30 BUG (?)**: Perspective looks different with different configurations: Widescreen gecko, dolphins fullscreen 73:60, 4:3, etc...
 
   ### Changes & UX
 
@@ -241,9 +241,9 @@
 
 
   - [ ] **#22 FEATURE** Add damage calculation/knockback? Makes sense for Link/ylink bomb tricks, peach bomb, maybe. Roy neutralb, pichu electric moves... do these have a use?
-  - [ ] **#23 FEATURE** Eggsercise? Spawn first egg on taunt.
-  - [ ] **#25 FEATURE** Add sandbag (dpad down)
-  - [ ] ~~**#27 FEATURE** Add sound effects: "Training Mode" (`nr_select02`) sound on warmup start and Game! (`nr_name25`) on end sound effects, only when the warmup finishes by connecting to an opponent.~~
+  - [ ] **#23 FEATURE** Eggsercise? Spawn first egg on D-pad up. Despawn sandbag from #25 if implemented.
+  - [ ] **#25 FEATURE** Add sandbag. Spawn on D-pad down. Despawn eggs from #23 if implemented.
+  - [ ] ~~**#27 FEATURE** Replace sound effects: "Training Mode" (`nr_select02`) sound on warmup start and Game! (`nr_name25`) on end sound effects, only when the warmup finishes by connecting to an opponent.~~
   - [ ] **#31 FEATURE** Being able to hit the hand cursor. Hitting it several times loads Crazy Hand.
   - [ ] **#33 FEATURE** Add shadows
 
