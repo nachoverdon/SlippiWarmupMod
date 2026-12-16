@@ -163,7 +163,6 @@ typedef struct {
     uint8_t character;
     uint8_t costume;
     uint8_t ssm_loaded_char;
-    uint8_t css_frames;
     uint16_t respawn_timer;
     uint32_t css_cam_gobj;
     Vec3 cam_eye;
@@ -279,8 +278,8 @@ static inline bool warmup_is_online_css(void) {
         return false;
     }
     uint8_t mode = warmup_r13()[WARMUP_R13_ONLINE_MODE];
-    /* 0 Ranked, 1 Unranked, 2 Direct, 3 Teams. Party (4) is not a target. */
-    return mode <= 3u;
+    /* 0 Ranked, 1 Unranked, 2 Direct, 3 Teams, 4 Party. */
+    return mode <= 4u;
 }
 
 static inline bool warmup_is_searching(void) {
@@ -472,7 +471,6 @@ static void warmup_abandon_if_needed(WarmUpState *state) {
         gecko_memset(state, 0, sizeof(*state));
         state->magic = WARMUP_MAGIC;
         state->prev_start = 1u;
-        state->css_frames = 0u;
         state->ssm_loaded_char = 0xFFu;
         state->helper_subtext_idx = -1;
         return;
@@ -493,7 +491,6 @@ static void warmup_abandon_if_needed(WarmUpState *state) {
         state->helper_subtext_idx = -1;
         state->helper_text_shown = 0u;
         state->prev_start = 1u;
-        state->css_frames = 0u;
     }
 }
 
@@ -1297,7 +1294,6 @@ void warmup_pad_tick(void) {
         gecko_memset(state, 0, sizeof(*state));
         state->magic = WARMUP_MAGIC;
         state->prev_start = 1u;
-        state->css_frames = 0u;
         state->ssm_loaded_char = 0xFFu;
         state->helper_subtext_idx = -1;
     }
@@ -1306,9 +1302,6 @@ void warmup_pad_tick(void) {
     warmup_abandon_if_needed(state);
     if (!warmup_is_online_css()) {
         return;
-    }
-    if (state->css_frames < 255u) {
-        state->css_frames++;
     }
 
     uint8_t port = *mnCharSel_804D6CF0;
@@ -1331,7 +1324,7 @@ void warmup_pad_tick(void) {
             state->pending_deactivate = 1;
         }
         state->suppress_inputs = 1;
-    } else if (!state->pending_activate && state->css_frames >= 10u &&
+    } else if (!state->pending_activate &&
                searching && (start_pressed || !state->auto_opened)) {
         state->pending_activate = 1;
         state->auto_opened = 1;
@@ -1368,9 +1361,6 @@ static void warmup_update_helper_text(WarmUpState *state) {
     }
 
     if (warmup_is_searching()) {
-        if (state->css_frames < 5u) {
-            return;
-        }
         GECKO_STR(msg, "Press START to toggle warmup");
         if (state->helper_subtext_idx < 0) {
             GECKO_FLOATS(layout, 70.0, 152.5, 0.4);
