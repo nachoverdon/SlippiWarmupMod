@@ -1,7 +1,7 @@
 {
   "name": "warmup-dashback-default-delay",
-  "description": "Direct CSS warm-up without an explicit SlippiOnlineDelay override. On warm-up, input a -0.5 x-axis turnaround for one frame followed immediately by a -1.0 x-axis dash for one frame, then capture the dashback visibly.",
-  "expectation": "With the default Dolphin delay setting (no SlippiOnlineDelay override), the warm-up fighter receives the -0.5 turnaround followed by the -1.0 dash on consecutive frames and visibly dashbacks to the left (facing starts right), confirming UCF dashback behavior in warm-up.",
+  "description": "Direct CSS warm-up with no explicit delay override (Slippi 4.0 default OnlineDelay is 2 frames). On warm-up, input a -0.5 x-axis turnaround for one frame followed immediately by a -1.0 x-axis dash for one frame, then capture the dashback visibly.",
+  "expectation": "With the default Dolphin delay setting (no OnlineDelay/SlippiOnlineDelay override), the warm-up fighter receives the -0.5 turnaround followed by the -1.0 dash on consecutive frames and visibly dashbacks to the left (facing starts right), confirming UCF dashback behavior in warm-up.",
   "target": "dav-dolphin",
   "base_profile": "slippi-netplay",
   "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
@@ -61,11 +61,13 @@
 
       {"screenshot": "01_warmup_ready"},
 
-      {"input": {"port": 0, "stick": [-0.5, 0.0], "hold_frames": 0}},
-      {"input": {"port": 0, "stick": [-1.0, 0.0], "hold_frames": 60}},
-      {"wait_frames": 6},
+      {"set_input": {"port": 0, "stick": [-0.5, 0.0]}},
+      {"wait_frames": 1},
+      {"set_input": {"port": 0, "stick": [-1.0, 0.0]}},
+      {"wait_frames": 1},
+      {"clear_input": {"port": 0}},
       {"screenshot": "02_during_delay_still_idle"},
-      {"wait_frames": 2},
+      {"wait_frames": 1},
       {"screenshot": "03_delayed_turnaround"},
       {"wait_frames": 1},
       {"screenshot": "04_dashback_start"},

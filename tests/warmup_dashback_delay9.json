@@ -1,6 +1,6 @@
 {
   "name": "warmup-dashback-delay9",
-  "description": "Direct CSS warm-up with Dolphin SlippiOnlineDelay=9. On warm-up, input a -0.5 x-axis turnaround for one frame followed immediately by a -1.0 x-axis dash for one frame, then capture the delayed dashback visibly.",
+  "description": "Direct CSS warm-up with Slippi OnlineDelay=9 (SlippiOnlineDelay=9 is also set for older builds). On warm-up, input a -0.5 x-axis turnaround for one frame followed immediately by a -1.0 x-axis dash for one frame, then capture the delayed dashback visibly.",
   "expectation": "Slippi online delay 9 is applied only to the warm-up fighter: the fighter stays idle during the 9-frame delay window, then receives the -0.5 turnaround followed by the -1.0 dash on consecutive frames and visibly dashbacks to the left (facing starts right).",
   "target": "dav-dolphin",
   "base_profile": "slippi-netplay",
@@ -13,6 +13,9 @@
         "SIDevice2": 6,
         "SIDevice3": 6,
         "SlippiOnlineDelay": 9
+      },
+      "Slippi": {
+        "OnlineDelay": 9
       }
     }
   },
@@ -62,8 +65,11 @@
 
       {"screenshot": "01_warmup_ready"},
 
-      {"input": {"port": 0, "stick": [-0.5, 0.0], "hold_frames": 0}},
-      {"input": {"port": 0, "stick": [-1.0, 0.0], "hold_frames": 60}},
+      {"set_input": {"port": 0, "stick": [-0.5, 0.0]}},
+      {"wait_frames": 1},
+      {"set_input": {"port": 0, "stick": [-1.0, 0.0]}},
+      {"wait_frames": 1},
+      {"clear_input": {"port": 0}},
       {"wait_frames": 6},
       {"screenshot": "02_during_delay_still_idle"},
       {"wait_frames": 2},
