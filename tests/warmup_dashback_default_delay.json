@@ -1,0 +1,80 @@
+{
+  "name": "warmup-dashback-default-delay",
+  "description": "Direct CSS warm-up without an explicit SlippiOnlineDelay override. On warm-up, input a -0.5 x-axis turnaround for one frame followed immediately by a -1.0 x-axis dash for one frame, then capture the dashback visibly.",
+  "expectation": "With the default Dolphin delay setting (no SlippiOnlineDelay override), the warm-up fighter receives the -0.5 turnaround followed by the -1.0 dash on consecutive frames and visibly dashbacks to the left (facing starts right), confirming UCF dashback behavior in warm-up.",
+  "target": "dav-dolphin",
+  "base_profile": "slippi-netplay",
+  "slippi_user_json": "~/Projects/WarmUpMod/tests/user.json",
+  "dolphin_settings": {
+    "Dolphin.ini": {
+      "Core": {
+        "SIDevice0": 6,
+        "SIDevice1": 6,
+        "SIDevice2": 6,
+        "SIDevice3": 6
+      }
+    }
+  },
+  "watches": [
+    "ms:0x80453130->0x2C->0x10:u32",
+    "x:0x80453130->0x2C->0xB0:f32",
+    "dir:0x80453130->0x2C->0x2C:f32",
+    "master_stick_x:0x804C1FCC:f32",
+    "game_stick_x:0x804C21EC:f32"
+  ],
+  "duration_sec": 0,
+  "timeout_sec": 120,
+  "max_captured": 8,
+  "mods": {
+    "gecko": [
+      "~/Projects/SlippiCMods/build/warmup-css/code.txt"
+    ]
+  },
+  "driver": {
+    "type": "script",
+    "steps": [
+      {"wait_frames": 600},
+      {"input": {"port": 0, "buttons": ["D_DOWN"], "hold_frames": 6}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 120},
+
+      {"input": {"port": 0, "stick": [-1.0, 0.0], "hold_frames": 55}},
+      {"wait_frames": 10},
+      {"input": {"port": 0, "stick": [0.0, 1.0], "hold_frames": 45}},
+      {"wait_frames": 10},
+      {"input": {"port": 0, "stick": [0.0, -1.0], "hold_frames": 11}},
+      {"wait_frames": 10},
+      {"input": {"port": 0, "stick": [1.0, 0.0], "hold_frames": 9}},
+      {"wait_frames": 10},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 60},
+
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 120},
+      {"input": {"port": 0, "buttons": ["A"], "hold_frames": 4}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 30},
+      {"input": {"port": 0, "buttons": ["START"], "hold_frames": 4}},
+      {"wait_frames": 200},
+
+      {"screenshot": "01_warmup_ready"},
+
+      {"input": {"port": 0, "stick": [-0.5, 0.0], "hold_frames": 0}},
+      {"input": {"port": 0, "stick": [-1.0, 0.0], "hold_frames": 60}},
+      {"wait_frames": 6},
+      {"screenshot": "02_during_delay_still_idle"},
+      {"wait_frames": 2},
+      {"screenshot": "03_delayed_turnaround"},
+      {"wait_frames": 1},
+      {"screenshot": "04_dashback_start"},
+      {"wait_frames": 2},
+      {"screenshot": "05_dashback_moving"},
+      {"wait_frames": 4},
+      {"screenshot": "06_dashback_later"},
+      {"wait_frames": 20},
+      {"screenshot": "07_after_dashback"}
+    ]
+  }
+}

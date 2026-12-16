@@ -178,6 +178,9 @@
     "HSD_PadCopyStatus": {
       "type": "HSD_PadStatus *"
     },
+    "HSD_PadGameStatus": {
+      "type": "HSD_PadStatus *"
+    },
     "stage_info": {
       "type": "uint8_t *"
     }

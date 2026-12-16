@@ -53,6 +53,12 @@
 #define WARMUP_SFX_START 0x117 /* mainbb: Bunny Hood pickup */
 #define WARMUP_SFX_END 0x118   /* mainbc: Bunny Hood dash */
 
+#define WARMUP_INPUT_DELAY_MAX 15u
+#define WARMUP_SLIPPI_CMD_GET_DELAY 0xD5u
+#define WARMUP_EXI_READ 0u
+#define WARMUP_EXI_WRITE 1u
+#define FN_EXITransferBuffer ((void (*)(void *, uint32_t, uint32_t))0x800055F0u)
+
 typedef struct {
     uint32_t flags;
     uint32_t freehead;
@@ -148,6 +154,11 @@ typedef struct {
     uint8_t helper_text_shown;
     uint8_t local_port;
     uint8_t cam_has_up;
+    uint8_t input_delay_frames;
+    uint8_t input_delay_index;
+    uint8_t input_delay_port;
+    uint8_t input_delay_primed;
+    uint8_t input_delay_configured;
     uint8_t reserved_gobj_held[2];
     uint8_t reserved_fp_held[2];
     int32_t main_heap;
@@ -176,6 +187,7 @@ typedef struct {
     WarmUpMapLine stage_lines[23];
     WarmUpMapJoint stage_joint;
     WarmUpMapColl stage_coll;
+    HSD_PadStatus input_delay_buf[WARMUP_INPUT_DELAY_MAX];
 } WarmUpState;
 
 typedef struct {
@@ -311,6 +323,67 @@ static inline bool warmup_connection_finished(void) {
 static void warmup_clear_pad(HSD_PadStatus *pad) {
     /* Zero the whole polled snapshot.  err == 0 still means "connected". */
     gecko_memset(pad, 0, sizeof(*pad));
+}
+
+static uint8_t warmup_query_input_delay(void) {
+    /* EXITransferBuffer flushes/invalidates 32-byte cache blocks. */
+    uint8_t raw[64];
+    uint8_t *buf =
+        (uint8_t *)(((uintptr_t)raw + 31u) & ~(uintptr_t)31u);
+    gecko_memset(raw, 0, sizeof(raw));
+    buf[0] = WARMUP_SLIPPI_CMD_GET_DELAY;
+    FN_EXITransferBuffer(buf, 1u, WARMUP_EXI_WRITE);
+    FN_EXITransferBuffer(buf, 2u, WARMUP_EXI_READ);
+    uint8_t delay = buf[1];
+    if (delay > WARMUP_INPUT_DELAY_MAX) {
+        delay = WARMUP_INPUT_DELAY_MAX;
+    }
+    return delay;
+}
+
+static void warmup_reset_input_delay(WarmUpState *state) {
+    state->input_delay_index = 0u;
+    state->input_delay_port = 0xFFu;
+    state->input_delay_primed = 0u;
+    gecko_memset(state->input_delay_buf, 0, sizeof(state->input_delay_buf));
+}
+
+/* Delays only HSD_PadGameStatus for the local warm-up fighter.  The window
+ * layer keeps using live HSD_PadCopyStatus / HSD_PadMasterStatus, so CSS
+ * navigation and the START toggle are unaffected. */
+static void warmup_apply_input_delay(WarmUpState *state, uint8_t port) {
+    uint8_t frames = state->input_delay_frames;
+    if (frames == 0u || frames > WARMUP_INPUT_DELAY_MAX) {
+        return;
+    }
+
+    HSD_PadStatus *status = &HSD_PadGameStatus[port];
+    if (!state->input_delay_primed || state->input_delay_port != port) {
+        HSD_PadStatus neutral;
+        gecko_memset(&neutral, 0, sizeof(neutral));
+        neutral.err = status->err;
+        for (uint8_t i = 0u; i < frames; i++) {
+            gecko_memcpy(&state->input_delay_buf[i], &neutral, sizeof(neutral));
+        }
+        state->input_delay_index = 0u;
+        state->input_delay_port = port;
+        state->input_delay_primed = 1u;
+    }
+
+    HSD_PadStatus live;
+    HSD_PadStatus delayed;
+    gecko_memcpy(&live, status, sizeof(live));
+    gecko_memcpy(&delayed, &state->input_delay_buf[state->input_delay_index],
+                 sizeof(delayed));
+    gecko_memcpy(&state->input_delay_buf[state->input_delay_index], &live,
+                 sizeof(live));
+
+    uint8_t next = state->input_delay_index + 1u;
+    if (next >= frames) {
+        next = 0u;
+    }
+    state->input_delay_index = next;
+    gecko_memcpy(status, &delayed, sizeof(delayed));
 }
 
 typedef struct {
@@ -1222,6 +1295,7 @@ static void warmup_activate(WarmUpState *state) {
 
     warmup_enable_camera(state);
     state->active = 1;
+    warmup_reset_input_delay(state);
     lbAudioAx_800237A8(WARMUP_SFX_START, 0x7F, 0x40);
     state->suppress_inputs = 1;
     state->respawn_timer = 0;
@@ -1242,6 +1316,7 @@ static void warmup_deactivate(WarmUpState *state) {
     state->wait_first_land = 0u;
     state->first_land_timer = 0u;
     state->suppress_inputs = 1;
+    warmup_reset_input_delay(state);
 }
 
 static bool warmup_entity_pos(const HSD_GObj *entity, Vec3 *out) {
@@ -1303,6 +1378,11 @@ void warmup_pad_tick(void) {
     if (!warmup_is_online_css()) {
         return;
     }
+    if (!state->input_delay_configured) {
+        state->input_delay_frames = warmup_query_input_delay();
+        state->input_delay_configured = 1u;
+        warmup_reset_input_delay(state);
+    }
 
     uint8_t port = *mnCharSel_804D6CF0;
     if (port >= 4u) {
@@ -1324,11 +1404,17 @@ void warmup_pad_tick(void) {
             state->pending_deactivate = 1;
         }
         state->suppress_inputs = 1;
-    } else if (!state->pending_activate &&
-               searching && (start_pressed || !state->auto_opened)) {
-        state->pending_activate = 1;
-        state->auto_opened = 1;
-        state->suppress_inputs = 1;
+        warmup_apply_input_delay(state, port);
+    } else {
+        if (state->input_delay_primed) {
+            warmup_reset_input_delay(state);
+        }
+        if (!state->pending_activate &&
+            searching && (start_pressed || !state->auto_opened)) {
+            state->pending_activate = 1;
+            state->auto_opened = 1;
+            state->suppress_inputs = 1;
+        }
     }
 
     if (state->suppress_inputs) {
