@@ -53,7 +53,7 @@
 #define WARMUP_SFX_START 0x117 /* mainbb: Bunny Hood pickup */
 #define WARMUP_SFX_END 0x118   /* mainbc: Bunny Hood dash */
 
-#define WARMUP_INPUT_DELAY_MAX 15u
+#define WARMUP_INPUT_DELAY_MAX 9u
 #define WARMUP_SLIPPI_CMD_GET_DELAY 0xD5u
 #define WARMUP_EXI_READ 0u
 #define WARMUP_EXI_WRITE 1u
@@ -100,6 +100,11 @@ typedef struct {
     uint8_t pad[3];
     WarmUpRawPadData *queue;
 } WarmUpPadLib;
+
+typedef char WarmUpPadLibQreadCheck[
+    (offsetof(WarmUpPadLib, qread) == 1) ? 1 : -1];
+typedef char WarmUpPadLibQueueCheck[
+    (offsetof(WarmUpPadLib, queue) == 8) ? 1 : -1];
 
 #define WARMUP_PAD_LIB_ADDR 0x804C1F78u
 #define WARMUP_PAD_QUEUE_SLOTS 5u
@@ -178,9 +183,11 @@ typedef struct {
     uint8_t index;
     uint8_t port;
     uint8_t primed;
-    uint8_t configured;
+    uint8_t raw_qread;
+    uint8_t raw_cached;
     HSD_PadStatus game[WARMUP_INPUT_DELAY_MAX];
     WarmUpRawPad raw[WARMUP_INPUT_DELAY_MAX];
+    WarmUpRawPad raw_last;
 } WarmUpInputDelay;
 
 typedef struct {
@@ -388,8 +395,11 @@ static void warmup_reset_input_delay(WarmUpState *state) {
     delay->index = 0u;
     delay->port = 0xFFu;
     delay->primed = 0u;
+    delay->raw_qread = 0xFFu;
+    delay->raw_cached = 0u;
     gecko_memset(delay->game, 0, sizeof(delay->game));
     gecko_memset(delay->raw, 0, sizeof(delay->raw));
+    gecko_memset(&delay->raw_last, 0, sizeof(delay->raw_last));
 }
 
 /* Delays both HSD_PadGameStatus and the raw PADStatus slot that UCF's
@@ -398,7 +408,7 @@ static void warmup_reset_input_delay(WarmUpState *state) {
 static void warmup_apply_input_delays(WarmUpState *state, uint8_t port) {
     WarmUpInputDelay *delay = &state->input_delay;
     uint8_t frames = delay->frames;
-    if (frames == 0u || frames > WARMUP_INPUT_DELAY_MAX) {
+    if (frames == 0u || frames > WARMUP_INPUT_DELAY_MAX || port >= 4u) {
         return;
     }
 
@@ -406,9 +416,13 @@ static void warmup_apply_input_delays(WarmUpState *state, uint8_t port) {
 
     volatile WarmUpPadLib *lib = (volatile WarmUpPadLib *)WARMUP_PAD_LIB_ADDR;
     WarmUpRawPadData *queue = lib->queue;
+    if (!warmup_valid_ptr((uint32_t)(uintptr_t)queue)) {
+        queue = NULL;
+    }
     WarmUpRawPad *raw = NULL;
-    if (queue != (WarmUpRawPadData *)0) {
-        uint8_t qread = lib->qread;
+    uint8_t qread = 0xFFu;
+    if (queue != NULL) {
+        qread = lib->qread;
         uint8_t slot = (qread == 0u) ? (WARMUP_PAD_QUEUE_SLOTS - 1u)
                                      : (uint8_t)(qread - 1u);
         if (slot < WARMUP_PAD_QUEUE_SLOTS) {
@@ -416,14 +430,25 @@ static void warmup_apply_input_delays(WarmUpState *state, uint8_t port) {
         }
     }
 
-    if (!delay->primed || delay->port != port) {
+    bool port_changed = !delay->primed || delay->port != port;
+    if (port_changed) {
+        delay->raw_qread = 0xFFu;
+        delay->raw_cached = 0u;
+    }
+    if (queue != NULL && raw != NULL && qread != delay->raw_qread) {
+        gecko_memcpy(&delay->raw_last, raw, sizeof(delay->raw_last));
+        delay->raw_qread = qread;
+        delay->raw_cached = 1u;
+    }
+
+    if (port_changed) {
         HSD_PadStatus neutral;
         WarmUpRawPad raw_neutral;
         gecko_memset(&neutral, 0, sizeof(neutral));
         gecko_memset(&raw_neutral, 0, sizeof(raw_neutral));
         neutral.err = status->err;
-        if (raw != NULL) {
-            raw_neutral.err = raw->err;
+        if (delay->raw_cached) {
+            raw_neutral.err = delay->raw_last.err;
         }
         for (uint8_t i = 0u; i < frames; i++) {
             gecko_memcpy(&delay->game[i], &neutral, sizeof(neutral));
@@ -444,8 +469,8 @@ static void warmup_apply_input_delays(WarmUpState *state, uint8_t port) {
     WarmUpRawPad live_raw;
     WarmUpRawPad delayed_raw;
     gecko_memset(&live_raw, 0, sizeof(live_raw));
-    if (raw != NULL) {
-        gecko_memcpy(&live_raw, raw, sizeof(live_raw));
+    if (delay->raw_cached) {
+        gecko_memcpy(&live_raw, &delay->raw_last, sizeof(live_raw));
     }
     gecko_memcpy(&delayed_raw, &delay->raw[delay->index],
                  sizeof(delayed_raw));
@@ -1373,6 +1398,7 @@ static void warmup_activate(WarmUpState *state) {
     state->has_loaded_char = 1;
 
     warmup_enable_camera(state);
+    state->input_delay.frames = warmup_query_input_delay();
     state->active = 1;
     warmup_reset_input_delay(state);
     lbAudioAx_800237A8(WARMUP_SFX_START, 0x7F, 0x40);
@@ -1456,11 +1482,6 @@ void warmup_pad_tick(void) {
     warmup_abandon_if_needed(state);
     if (!warmup_is_online_css()) {
         return;
-    }
-    if (!state->input_delay.configured) {
-        state->input_delay.frames = warmup_query_input_delay();
-        state->input_delay.configured = 1u;
-        warmup_reset_input_delay(state);
     }
 
     uint8_t port = state->active ? state->local_port : warmup_local_port();
