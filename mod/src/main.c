@@ -174,6 +174,16 @@ typedef struct {
 } WarmUpMapColl;
 
 typedef struct {
+    uint8_t frames;
+    uint8_t index;
+    uint8_t port;
+    uint8_t primed;
+    uint8_t configured;
+    HSD_PadStatus game[WARMUP_INPUT_DELAY_MAX];
+    WarmUpRawPad raw[WARMUP_INPUT_DELAY_MAX];
+} WarmUpInputDelay;
+
+typedef struct {
     uint32_t magic;
     uint8_t active;
     uint8_t pending_activate;
@@ -191,14 +201,6 @@ typedef struct {
     uint8_t helper_text_shown;
     uint8_t local_port;
     uint8_t cam_has_up;
-    uint8_t input_delay_frames;
-    uint8_t input_delay_index;
-    uint8_t input_delay_port;
-    uint8_t input_delay_primed;
-    uint8_t input_delay_configured;
-    uint8_t input_delay_raw_index;
-    uint8_t input_delay_raw_port;
-    uint8_t input_delay_raw_primed;
     uint8_t reserved_gobj_held[2];
     uint8_t reserved_fp_held[2];
     int32_t main_heap;
@@ -227,8 +229,7 @@ typedef struct {
     WarmUpMapLine stage_lines[23];
     WarmUpMapJoint stage_joint;
     WarmUpMapColl stage_coll;
-    HSD_PadStatus input_delay_buf[WARMUP_INPUT_DELAY_MAX];
-    WarmUpRawPad input_delay_raw_buf[WARMUP_INPUT_DELAY_MAX];
+    WarmUpInputDelay input_delay;
 } WarmUpState;
 
 typedef struct {
@@ -383,109 +384,83 @@ static uint8_t warmup_query_input_delay(void) {
 }
 
 static void warmup_reset_input_delay(WarmUpState *state) {
-    state->input_delay_index = 0u;
-    state->input_delay_port = 0xFFu;
-    state->input_delay_primed = 0u;
-    state->input_delay_raw_index = 0u;
-    state->input_delay_raw_port = 0xFFu;
-    state->input_delay_raw_primed = 0u;
-    gecko_memset(state->input_delay_buf, 0, sizeof(state->input_delay_buf));
-    gecko_memset(state->input_delay_raw_buf, 0,
-                 sizeof(state->input_delay_raw_buf));
+    WarmUpInputDelay *delay = &state->input_delay;
+    delay->index = 0u;
+    delay->port = 0xFFu;
+    delay->primed = 0u;
+    gecko_memset(delay->game, 0, sizeof(delay->game));
+    gecko_memset(delay->raw, 0, sizeof(delay->raw));
 }
 
-/* Delays only HSD_PadGameStatus for the local warm-up fighter.  The window
- * layer keeps using live HSD_PadCopyStatus / HSD_PadMasterStatus, so CSS
- * navigation and the START toggle are unaffected. */
-static void warmup_apply_input_delay(WarmUpState *state, uint8_t port) {
-    uint8_t frames = state->input_delay_frames;
+/* Delays both HSD_PadGameStatus and the raw PADStatus slot that UCF's
+ * pad-buffer hook reads.  HSD_PadMasterStatus / HSD_PadCopyStatus remain live
+ * so CSS navigation and the START toggle are unaffected. */
+static void warmup_apply_input_delays(WarmUpState *state, uint8_t port) {
+    WarmUpInputDelay *delay = &state->input_delay;
+    uint8_t frames = delay->frames;
     if (frames == 0u || frames > WARMUP_INPUT_DELAY_MAX) {
         return;
     }
 
     HSD_PadStatus *status = &HSD_PadGameStatus[port];
-    if (!state->input_delay_primed || state->input_delay_port != port) {
-        HSD_PadStatus neutral;
-        gecko_memset(&neutral, 0, sizeof(neutral));
-        neutral.err = status->err;
-        for (uint8_t i = 0u; i < frames; i++) {
-            gecko_memcpy(&state->input_delay_buf[i], &neutral, sizeof(neutral));
-        }
-        state->input_delay_index = 0u;
-        state->input_delay_port = port;
-        state->input_delay_primed = 1u;
-    }
-
-    HSD_PadStatus live;
-    HSD_PadStatus delayed;
-    gecko_memcpy(&live, status, sizeof(live));
-    gecko_memcpy(&delayed, &state->input_delay_buf[state->input_delay_index],
-                 sizeof(delayed));
-    gecko_memcpy(&state->input_delay_buf[state->input_delay_index], &live,
-                 sizeof(live));
-
-    uint8_t next = state->input_delay_index + 1u;
-    if (next >= frames) {
-        next = 0u;
-    }
-    state->input_delay_index = next;
-    gecko_memcpy(status, &delayed, sizeof(delayed));
-}
-
-/* UCF's pad-buffer hook reads the raw PADStatus slot that
- * HSD_PadRenewMasterStatus just consumed.  Replace that slot with the same
- * delayed raw stream so UCF's cardinal snap, input history and dashback hook
- * see the delayed inputs instead of the live ones.  Master/Copy remain live,
- * so CSS navigation and the START toggle are unaffected. */
-static void warmup_apply_raw_input_delay(WarmUpState *state, uint8_t port) {
-    uint8_t frames = state->input_delay_frames;
-    if (frames == 0u || frames > WARMUP_INPUT_DELAY_MAX || port >= 4u) {
-        return;
-    }
 
     volatile WarmUpPadLib *lib = (volatile WarmUpPadLib *)WARMUP_PAD_LIB_ADDR;
     WarmUpRawPadData *queue = lib->queue;
-    if (queue == (WarmUpRawPadData *)0) {
-        return;
-    }
-
-    uint8_t qread = lib->qread;
-    uint8_t slot = (qread == 0u) ? (WARMUP_PAD_QUEUE_SLOTS - 1u)
-                                 : (uint8_t)(qread - 1u);
-    if (slot >= WARMUP_PAD_QUEUE_SLOTS) {
-        return;
-    }
-
-    WarmUpRawPad *raw = &queue[slot].stat[port];
-    if (!state->input_delay_raw_primed ||
-        state->input_delay_raw_port != port) {
-        WarmUpRawPad neutral;
-        gecko_memset(&neutral, 0, sizeof(neutral));
-        neutral.err = raw->err;
-        for (uint8_t i = 0u; i < frames; i++) {
-            gecko_memcpy(&state->input_delay_raw_buf[i], &neutral,
-                         sizeof(neutral));
+    WarmUpRawPad *raw = NULL;
+    if (queue != (WarmUpRawPadData *)0) {
+        uint8_t qread = lib->qread;
+        uint8_t slot = (qread == 0u) ? (WARMUP_PAD_QUEUE_SLOTS - 1u)
+                                     : (uint8_t)(qread - 1u);
+        if (slot < WARMUP_PAD_QUEUE_SLOTS) {
+            raw = &queue[slot].stat[port];
         }
-        state->input_delay_raw_index = 0u;
-        state->input_delay_raw_port = port;
-        state->input_delay_raw_primed = 1u;
     }
 
-    WarmUpRawPad live;
-    WarmUpRawPad delayed;
-    gecko_memcpy(&live, raw, sizeof(live));
-    gecko_memcpy(&delayed,
-                 &state->input_delay_raw_buf[state->input_delay_raw_index],
-                 sizeof(delayed));
-    gecko_memcpy(&state->input_delay_raw_buf[state->input_delay_raw_index],
-                 &live, sizeof(live));
+    if (!delay->primed || delay->port != port) {
+        HSD_PadStatus neutral;
+        WarmUpRawPad raw_neutral;
+        gecko_memset(&neutral, 0, sizeof(neutral));
+        gecko_memset(&raw_neutral, 0, sizeof(raw_neutral));
+        neutral.err = status->err;
+        if (raw != NULL) {
+            raw_neutral.err = raw->err;
+        }
+        for (uint8_t i = 0u; i < frames; i++) {
+            gecko_memcpy(&delay->game[i], &neutral, sizeof(neutral));
+            gecko_memcpy(&delay->raw[i], &raw_neutral, sizeof(raw_neutral));
+        }
+        delay->index = 0u;
+        delay->port = port;
+        delay->primed = 1u;
+    }
 
-    uint8_t next = state->input_delay_raw_index + 1u;
+    HSD_PadStatus live_game;
+    HSD_PadStatus delayed_game;
+    gecko_memcpy(&live_game, status, sizeof(live_game));
+    gecko_memcpy(&delayed_game, &delay->game[delay->index],
+                 sizeof(delayed_game));
+    gecko_memcpy(&delay->game[delay->index], &live_game, sizeof(live_game));
+
+    WarmUpRawPad live_raw;
+    WarmUpRawPad delayed_raw;
+    gecko_memset(&live_raw, 0, sizeof(live_raw));
+    if (raw != NULL) {
+        gecko_memcpy(&live_raw, raw, sizeof(live_raw));
+    }
+    gecko_memcpy(&delayed_raw, &delay->raw[delay->index],
+                 sizeof(delayed_raw));
+    gecko_memcpy(&delay->raw[delay->index], &live_raw, sizeof(live_raw));
+
+    uint8_t next = delay->index + 1u;
     if (next >= frames) {
         next = 0u;
     }
-    state->input_delay_raw_index = next;
-    gecko_memcpy(raw, &delayed, sizeof(delayed));
+    delay->index = next;
+
+    gecko_memcpy(status, &delayed_game, sizeof(delayed_game));
+    if (raw != NULL) {
+        gecko_memcpy(raw, &delayed_raw, sizeof(delayed_raw));
+    }
 }
 
 typedef struct {
@@ -1480,9 +1455,9 @@ void warmup_pad_tick(void) {
     if (!warmup_is_online_css()) {
         return;
     }
-    if (!state->input_delay_configured) {
-        state->input_delay_frames = warmup_query_input_delay();
-        state->input_delay_configured = 1u;
+    if (!state->input_delay.configured) {
+        state->input_delay.frames = warmup_query_input_delay();
+        state->input_delay.configured = 1u;
         warmup_reset_input_delay(state);
     }
 
@@ -1506,10 +1481,9 @@ void warmup_pad_tick(void) {
             state->pending_deactivate = 1;
         }
         state->suppress_inputs = 1;
-        warmup_apply_input_delay(state, port);
-        warmup_apply_raw_input_delay(state, port);
+        warmup_apply_input_delays(state, port);
     } else {
-        if (state->input_delay_primed || state->input_delay_raw_primed) {
+        if (state->input_delay.primed) {
             warmup_reset_input_delay(state);
         }
         if (!state->pending_activate &&
