@@ -644,15 +644,17 @@ static void warmup_abandon_if_needed(WarmUpState *state) {
     }
 }
 
+static uint8_t warmup_local_port(void) {
+    uint8_t port = *mnCharSel_804D6CF0;
+    return (port < 4u) ? port : 0u;
+}
+
 static bool warmup_read_selection(WarmUpState *state) {
     uint32_t css = *(volatile uint32_t *)mnCharSel_804D6CB0;
     if (!warmup_valid_ptr(css)) {
         return false;
     }
-    uint8_t port = *mnCharSel_804D6CF0;
-    if (port >= 4u) {
-        port = 0;
-    }
+    uint8_t port = warmup_local_port();
     WarmUpCSSData *data = (WarmUpCSSData *)(uintptr_t)css;
     int8_t ckind = data->players[port].ckind;
     if (ckind < 0 || ckind > 25) {
@@ -1461,10 +1463,7 @@ void warmup_pad_tick(void) {
         warmup_reset_input_delay(state);
     }
 
-    uint8_t port = *mnCharSel_804D6CF0;
-    if (port >= 4u) {
-        port = 0;
-    }
+    uint8_t port = state->active ? state->local_port : warmup_local_port();
     bool start_held = HSD_PadMasterStatus[port].err == 0 &&
                       (HSD_PadMasterStatus[port].button & HSD_PAD_START) != 0;
     bool start_pressed = start_held && state->prev_start == 0;
